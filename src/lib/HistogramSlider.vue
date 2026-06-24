@@ -23,16 +23,19 @@ import * as d3Select from 'd3-selection'
 import * as d3Trans from 'd3-transition'
 import * as d3Brush from 'd3-brush'
 
+let _uidCounter = 0
+
 export default {
   name: 'HistogramSlider',
 
   props,
 
   data() {
+    const uid = _uidCounter++
     return {
-      id: `vue-histogram-${this._uid}`,
-      histogramId: `histogram-slider-${this._uid}`,
-      clipId: `clip-${this._uid}`
+      id: `vue-histogram-${uid}`,
+      histogramId: `histogram-slider-${uid}`,
+      clipId: `clip-${uid}`
     }
   },
 
@@ -230,7 +233,11 @@ export default {
   },
 
   destroyed() {
-    this.ionRangeSlider.destroy()
+    if (this.ionRangeSlider) this.ionRangeSlider.destroy()
+  },
+
+  unmounted() {
+    if (this.ionRangeSlider) this.ionRangeSlider.destroy()
   }
 }
 </script>
