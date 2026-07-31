@@ -9,16 +9,16 @@
       :prettify="prettify"
       :clip="true"
       :drag-interval="true"
-      :hideFromTo="true"
-      @finish="finish"
+      :hide-from-to="true"
       :force-edges="false"
       :colors="['#4facfe', '#00f2fe']"
       :grid-num="2"
+      @finish="finish"
     />
 
     <HistogramSlider
-      style="margin: 200px auto"
       ref="hist"
+      style="margin: 200px auto"
       type="double"
       :width="900"
       :bar-height="110"
@@ -26,10 +26,10 @@
       :prettify="prettify"
       :clip="true"
       :drag-interval="true"
-      :hideFromTo="true"
-      @finish="finish"
+      :hide-from-to="true"
       :force-edges="false"
       :colors="['#4facfe', '#00f2fe']"
+      @finish="finish"
     />
   </div>
 </template>
@@ -37,6 +37,9 @@
 <script>
 import HistogramSlider from './lib//HistogramSlider'
 export default {
+  components: {
+    HistogramSlider
+  },
   data() {
     return {
       data: require('../resources/data.json').map(d => new Date(d).valueOf()),
@@ -50,20 +53,16 @@ export default {
     }
   },
 
-  methods: {
-    finish(val) {
-      console.log(val)
-    }
-  },
-
   mounted() {
     setTimeout(() => {
       this.$refs.hist.update({ from: this.data[20], to: this.data[69] })
     }, 2000)
   },
 
-  components: {
-    HistogramSlider
+  methods: {
+    finish(val) {
+      console.log(val)
+    }
   }
 }
 </script>
