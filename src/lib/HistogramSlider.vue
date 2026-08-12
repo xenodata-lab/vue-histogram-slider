@@ -8,7 +8,7 @@
       </defs>
     </svg>
     <div class="slider-wrapper">
-      <input type="text" :id="histogramId" :name="histogramId" value="" />
+      <input :id="histogramId" type="text" :name="histogramId" value="" />
     </div>
   </div>
 </template>
@@ -28,6 +28,8 @@ export default {
   name: 'HistogramSlider',
 
   props,
+
+  emits: ['start', 'update', 'change', 'finish'],
 
   setup() {
     const uid = useId()
@@ -53,15 +55,6 @@ export default {
         --hist-slider-gap: ${-36 + this.histSliderGap}px;
         --handle-size: ${this.handleSize}px;
       `
-    }
-  },
-
-  methods: {
-    update({ from, to }) {
-      if (this.ionRangeSlider) {
-        this.ionRangeSlider.update({ from, to })
-        this.updateBarColor({ from, to })
-      }
     }
   },
 
@@ -233,6 +226,15 @@ export default {
 
   unmounted() {
     if (this.ionRangeSlider) this.ionRangeSlider.destroy()
+  },
+
+  methods: {
+    update({ from, to }) {
+      if (this.ionRangeSlider) {
+        this.ionRangeSlider.update({ from, to })
+        this.updateBarColor({ from, to })
+      }
+    }
   }
 }
 </script>

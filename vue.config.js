@@ -1,4 +1,14 @@
 module.exports = {
+  chainWebpack: config => {
+    config.module
+      .rule('vue')
+      .use('vue-loader')
+      .tap(options => {
+        return {
+          ...options
+        }
+      })
+  },
   devServer: {
     port: 8000
   }
