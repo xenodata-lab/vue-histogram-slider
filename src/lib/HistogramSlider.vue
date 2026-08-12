@@ -8,7 +8,7 @@
       </defs>
     </svg>
     <div class="slider-wrapper">
-      <input type="text" :id="histogramId" :name="histogramId" value="" />
+      <input :id="histogramId" type="text" :name="histogramId" value="" />
     </div>
   </div>
 </template>
@@ -22,17 +22,21 @@ import * as d3Array from 'd3-array'
 import * as d3Select from 'd3-selection'
 import * as d3Trans from 'd3-transition'
 import * as d3Brush from 'd3-brush'
+import { useId } from 'vue'
 
 export default {
   name: 'HistogramSlider',
 
   props,
 
-  data() {
+  emits: ['start', 'update', 'change', 'finish'],
+
+  setup() {
+    const uid = useId()
     return {
-      id: `vue-histogram-${this._uid}`,
-      histogramId: `histogram-slider-${this._uid}`,
-      clipId: `clip-${this._uid}`
+      id: `vue-histogram-${uid}`,
+      histogramId: `histogram-slider-${uid}`,
+      clipId: `clip-${uid}`
     }
   },
 
@@ -51,15 +55,6 @@ export default {
         --hist-slider-gap: ${-36 + this.histSliderGap}px;
         --handle-size: ${this.handleSize}px;
       `
-    }
-  },
-
-  methods: {
-    update({ from, to }) {
-      if (this.ionRangeSlider) {
-        this.ionRangeSlider.update({ from, to })
-        this.updateBarColor({ from, to })
-      }
     }
   },
 
@@ -229,8 +224,17 @@ export default {
     updateHistogram([min, max])
   },
 
-  destroyed() {
-    this.ionRangeSlider.destroy()
+  unmounted() {
+    if (this.ionRangeSlider) this.ionRangeSlider.destroy()
+  },
+
+  methods: {
+    update({ from, to }) {
+      if (this.ionRangeSlider) {
+        this.ionRangeSlider.update({ from, to })
+        this.updateBarColor({ from, to })
+      }
+    }
   }
 }
 </script>
