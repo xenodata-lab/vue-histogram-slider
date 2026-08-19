@@ -9,6 +9,15 @@ export default {
   max: {
     type: Number
   },
+  // 初期選択範囲。未指定なら min / max。
+  from: {
+    type: Number,
+    default: null
+  },
+  to: {
+    type: Number,
+    default: null
+  },
   clip: {
     type: Boolean,
     default: true
